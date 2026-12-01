@@ -4,35 +4,24 @@ count = {int(i.strip()): 0 for i in open('1.in')}
 for i in data:
     count[i] += 1
 
-asc = []
+id = []
+c = []
 
-for i in count:
-    asc.append(count[i])
-
-asc.sort()
 ans1 = 1
 ans2 = 1
 
-c = 0
-while c < 3:
-    x = asc.pop(-1)
-    for k, v in count.items():
-        if v == x:
-            c += 1
-            ans1 *= k
-            break
-    count.pop(k)
+for i in count:
+    id.append(i)
+    c.append(count[i])
 
-c = 0
-while c < 3:
-    x = asc.pop(0)
-    for k, v in count.items():
-        if v == x:
-            c += 1
-            ans2 *= k
-            break
-    count.pop(k)
+for i in range(3):
+    x = c.index(max(c))
+    c.pop(x)
+    ans1 *= id.pop(x)
 
+    y = c.index(min(c))
+    c.pop(y)
+    ans2 *= id.pop(y)
 
-print("Answer 1: ", ans1)
-print("Answer 2: ", ans2)
+print("Answer1: ", ans1)
+print("Answer2: ", ans2)
