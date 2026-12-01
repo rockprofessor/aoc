@@ -5,7 +5,7 @@ for i in data:
     count[i] += 1
 
 id = []
-c = []
+c  = []
 
 ans1 = 1
 ans2 = 1
