@@ -20,15 +20,18 @@ while c < 3:
         if v == x:
             c += 1
             ans1 *= k
+            break
+    count.pop(k)
 
 c = 0
 while c < 3:
     x = asc.pop(0)
     for k, v in count.items():
         if v == x:
-            print(k,)
             c += 1
             ans2 *= k
+            break
+    count.pop(k)
 
 
 print("Answer 1: ", ans1)
