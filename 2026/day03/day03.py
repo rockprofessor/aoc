@@ -1,5 +1,5 @@
-grid = {(x,y): c for y, row in enumerate(open('t.in')) for x, c in enumerate(row)}
-size =  len([i.strip() for i in open('t.in')])
+grid = {(x,y): c for y, row in enumerate(open('3.in')) for x, c in enumerate(row)}
+size =  len([i.strip() for i in open('3.in')])
 trees = []
 
 for t in grid:
@@ -28,10 +28,7 @@ for r in trees:
             sy = s[1]
             dx = sx - rx
             dy = sy - ry
-            print(dx, dy)
+            if (rx - dy, ry + dx) in trees and (sx - dy, sy + dx) in trees:
+                ans2 += 1
 
-
-
-
-
-
+print('Answer 2:', ans2 // 4)
