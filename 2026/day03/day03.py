@@ -19,16 +19,15 @@ for t in trees:
 print('Answer 1:', ans1)
 
 ans2 = 0
-for r in trees:
-    rx = r[0]
-    ry = r[1]
-    for s in trees:
-        if r != s:
-            sx = s[0]
-            sy = s[1]
-            dx = sx - rx
-            dy = sy - ry
-            if (rx - dy, ry + dx) in trees and (sx - dy, sy + dx) in trees:
+for r in range(len(trees) -4):
+    rx = trees[r][0]
+    ry = trees[r][1]
+    for s in range(r + 1, len(trees)):
+        sx = trees[s][0]
+        sy = trees[s][1]
+        dx = sx - rx
+        dy = sy - ry
+        if (rx - dy, ry + dx) in trees and (sx - dy, sy + dx) in trees:
                 ans2 += 1
 
 print('Answer 2:', ans2 // 4)
