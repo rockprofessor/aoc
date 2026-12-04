@@ -28,15 +28,16 @@ for bar in codes:
         k += 1
         go = prog(bar, k)
     ans1 += k
+
 print('Answer 1:', ans1)
 
 
 newbar = ''.join(codes)
-
 go = False
-k = 0
+ans2 = 0
 while not go:
-    k += 1
-    go = prog(newbar, k)
-print('Answer 2:', k)
+    ans2 += 1
+    go = prog(newbar, ans2)
+
+print('Answer 2:', ans2)
 
