@@ -1,14 +1,11 @@
 codes = [i.strip() for i in open('4.in')]
 
 def prog(x, l):
-    count = []
-    for i in range(l):
-        count.append(set(x[i]))
+    count = [set(i) for i in x[:l]]
 
     for j in range(1, len(x) // l + 1):
         y = x[:l]
         z = x[j * l : j * l + l]
-        k = 0
 
         for k in range(len(y)):
             count[k].add(y[k])
