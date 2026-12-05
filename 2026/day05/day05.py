@@ -1,5 +1,7 @@
+from itertools import product
+
 data = []
-for c in open('t.in').read().strip().split():
+for c in open('5.in').read().strip().split():
     data.append(c[1:-1])
 
 def press(d, i):
@@ -22,9 +24,20 @@ def press(d, i):
         return oct(int(d))[2:]
 
     if i == 'bksp':
+        if len(d) == 1:
+            return '0'
         return d[:-1]
 
 
-print(data)
-    continue
+numb = set()
+for m in range(1, 4):
+    for p in product(data, repeat = m):
+        d = '0'
+        for i in p:
+            d = press(d, i)
+        numb.add(d)
 
+ans1 = 0
+for x in numb:
+    ans1 += int(x)
+print(ans1)
