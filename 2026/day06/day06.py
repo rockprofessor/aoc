@@ -14,25 +14,8 @@ for line in data:
             grid[m] = []
         grid[m].append(a)
 
-def dist(a, b):
-    queue = deque([(a, 0)])
-    seen = {a}
-
-    while queue:
-        k, d = queue.popleft()
-        if k == b:
-            return d
-        for n in grid[k]:
-            if n not in seen:
-                seen.add(n)
-                queue.append((n, d + 1))
-
-def coor_dist(a,b):
-    return (abs(a[0]-b[0]) + abs(a[1]-b[1]))
-
-id = 2026
-m = 700
-ref = [(47,30),(29,59),(56,35)]
+id = 2026   # target ID
+ref = [(47,30),(29,59),(56,35)]  # light with ID 1, 2, 3 as reference
 
 # find corners and edges
 corners = []
@@ -43,17 +26,16 @@ for g in grid:
     if len(grid[g]) == 3:
         edges.append(g)
 
-print("Corners:", corners)
-
-
+# change startcorner until delts from referencepoints have same deltas
 coord = {}
 startcorner = corners[3]
 pos = startcorner
 coord[(0, 0)]  = pos
 
-done = []
+done = []   # lights with coordinates found
 done.append(pos)
 
+# built first row (y = 0)
 x = 1
 go = True
 while go:
@@ -71,6 +53,7 @@ while go:
     else:
         edges.append(e)
 
+# built first coloum (x = 0)
 pos = startcorner
 y = 1
 go = True
@@ -89,6 +72,7 @@ while go:
     else:
         edges.append(e)
 
+# find light row by row
 for y in range(1, 41):
     for x in range(1, 41):
         for g in grid:
@@ -104,11 +88,8 @@ for y in range(1, 41):
                 if g == 3:
                     print("ID 3:", (x, y), "delta:", (ref[2][0] - x, ref[2][1] - y))
                 if g == 2026:
-                    print("ID 2026:", (x, y))
                     ans2x = x + dx
                     ans2y = y + dy
-
-
 
 
 # ---------------------------------------------------------------------------------
