@@ -1,10 +1,7 @@
-from functools import lru_cache
-
 data = []
 for c in open('5.in').read().strip().split():
     data.append(c[1:-1])
 
-@lru_cache(maxsize=None)
 def press(d, i):
     if len(i) == 1:
         if d == '0':
@@ -42,7 +39,6 @@ numb = set('0')
 go = True
 
 while go:
-    old = len(numb)
     new = []
     for n in numb:
         for comm in data:
