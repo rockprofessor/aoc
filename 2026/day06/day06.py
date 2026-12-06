@@ -14,8 +14,9 @@ for line in data:
             grid[m] = []
         grid[m].append(a)
 
-id = 2026   # target ID
-ref = [(47,30),(29,59),(56,35)]  # light with ID 1, 2, 3 as reference
+id = 2026                           # target ID
+ref = [(47,30),(29,59),(56,35)]
+#light ID 1  ,    2,      3       as reference
 
 # find corners and edges
 corners = []
@@ -26,13 +27,13 @@ for g in grid:
     if len(grid[g]) == 3:
         edges.append(g)
 
-# change startcorner until delts from referencepoints have same deltas
+# change startcorner until deltas from referencepoints are the same
 coord = {}
 startcorner = corners[3]
 pos = startcorner
 coord[(0, 0)]  = pos
 
-done = []   # lights with coordinates found
+done = []           # lights with coordinates found
 done.append(pos)
 
 # built first row (y = 0)
