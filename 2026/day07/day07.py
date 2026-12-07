@@ -1,5 +1,5 @@
 from collections import deque
-data = [i.strip() for i in open('t1.in')]
+data = [i.strip() for i in open('7.in')]
 
 map = {}
 between = {}
@@ -29,10 +29,14 @@ for d in data:
             look.append(i[0])
             look.append(i[4])
 
+
+
+
 look = deque(set(look))
 
 
-while look:
+#while look:
+for i in range(8000):
     found = False
     l = look.popleft()
     if l in between:
@@ -71,5 +75,4 @@ while look:
     if found and l == 'SHOVEL':
         print('Answer 1:', str(map['SHOVEL'][0]) + ',' + str(map['SHOVEL'][1]))
 
-
-print(map)
+print(map['X'])
