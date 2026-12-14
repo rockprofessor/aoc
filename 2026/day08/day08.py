@@ -3,6 +3,9 @@
 # s = 1666
 # l = 16
 
+import math
+from collections import deque
+
 # example
 seed = 'abcde'
 s = 60
@@ -19,20 +22,7 @@ while len(seed) < s + l:
 print('Answer 1:', seed[s - 1 : s + l - 1])
 
 
-
-# # real input
-# seed = 'vfdshmpk'
 seed = 'abcde'
 
-n = 1
-# s += p
-
-while 'abcde' not in seed[5:]:
-    letters = seed[n - 1 : 2 * n -1]
-    seed += letters[::-1]
-    n += 1
-
-print(seed)
-print(n)
-print(len(seed))
-
+monkey see
+monkeytype
